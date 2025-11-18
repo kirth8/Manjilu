@@ -1,0 +1,134 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+    <title>Paligemma🤖</title>
+    <meta charset="utf-8">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="{{ url_for('static', filename='assets/css/main.css') }}">
+    <style>
+        .cuadro-plomo {
+            width: 100%;
+            height: 395px; /* Puedes ajustar este valor según lo que necesites */
+            background-color: #ffffff; /* Color plomo/gris */
+            display: flex;
+            justify-content: center; /* Centra horizontalmente */
+            align-items: center; /* Centra verticalmente */
+        } 
+    </style>
+    <style>
+        .boton-centrado {
+            display: flex;
+            justify-content: center; /* Centra horizontalmente */
+            margin-top: 20px; /* Mueve el botón un poco más abajo */
+        }
+    </style>
+    <style>
+        #loading-gif {
+            display: none; /* Inicialmente oculto */
+        }
+        .upload-box {
+            border: 2px dashed #ffffff;
+            background-color: #ff4b4b;
+            color: #ffffff;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .upload-box input[type="file"] {
+            display: none;
+        }
+        .upload-box label {
+            display: block;
+            cursor: pointer;
+            padding: 10px 20px;
+            background-color: #ffffff;
+            color: #ff4b4b;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+<div class="page-wrap">
+
+    <!-- Nav -->
+    <nav id="nav">
+        <ul>
+            <li><a href="{{ url_for('index') }}" class="active"><span class="icon fa-home"></span></a></li>
+            <li><a href="{{ url_for('hands') }}"><span class="icon fa-camera-retro"></span></a></li>
+            <li><a href="{{ url_for('train') }}"><span class="icon fa-file-text-o"></span></a></li>
+            <li><a href="{{ url_for('paligemma') }}"><span class="icon fa-cube"></span></a></li>
+        </ul>
+    </nav>
+
+    <!-- Main -->
+    <section id="main">
+
+        <!-- Header -->
+        <header id="header">
+            <div>Ponce <span>🖐️</span></div>
+        </header>
+
+        <!-- Sección de entrenamiento -->
+        <section>
+            <div class="inner">
+                <header>
+                    <h2>Proceso de Entrenamiento</h2>
+                </header>
+
+                <div class="boton-centrado">
+                    <form action="/paligemma" method="post" enctype="multipart/form-data" class="upload-box">
+                        <input type="file" name="image" id="file-upload" accept="image/*" required>
+                        <label for="file-upload">Elegir Archivos</label>
+                        <p>o soltar archivos aquí</p>
+                        <input type="submit" value="Subir y Entrenar Modelo">
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </section>
+</div>
+
+<!-- Scripts -->
+<script src="{{ url_for('static', filename='assets/js/jquery.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.poptrox.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/jquery.scrolly.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/skel.min.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/util.js') }}"></script>
+<script src="{{ url_for('static', filename='assets/js/main.js') }}"></script>
+
+</body>
+</html>
+<script>
+    document.querySelector('form').addEventListener('submit', function(event) {
+        // Mostrar el gif de carga
+        document.getElementById('loading-gif').style.display = 'block';
+    });
+
+    // Drag and drop
+    var uploadBox = document.querySelector('.upload-box');
+    var fileInput = document.querySelector('#file-upload');
+
+    uploadBox.addEventListener('dragover', function(event) {
+        event.preventDefault();
+        uploadBox.style.backgroundColor = '#ff0000';
+    });
+
+    uploadBox.addEventListener('dragleave', function(event) {
+        event.preventDefault();
+        uploadBox.style.backgroundColor = '#ff4b4b';
+    });
+
+    uploadBox.addEventListener('drop', function(event) {
+        event.preventDefault();
+        uploadBox.style.backgroundColor = '#ff4b4b';
+        fileInput.files = event.dataTransfer.files;
+    });
+</script>

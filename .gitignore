@@ -1,0 +1,33 @@
+﻿# Entornos virtuales
+Ponce/
+venv/
+env/
+
+# Archivos de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+
+# Archivos de base de datos
+*.db
+*.sqlite3
+
+# Archivos que NO quieres subir
+ModeloVocales.h5
+pesosVocales.h5
+Scripts/
+manjilu/
